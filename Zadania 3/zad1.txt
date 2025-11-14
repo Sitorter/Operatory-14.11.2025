@@ -1,0 +1,38 @@
+1. Miejsca, gdzie można zastosować operatory przypisania
+
+kosztCalkowity = kosztCalkowity + (kosztPorcji * liczbaPorcji) → można użyć +=
+
+kosztCalkowity = kosztCalkowity - (kosztCalkowity * (rabat / 100)) → można użyć -=
+
+kosztCalkowity = kosztCalkowity + doplataTransport → można użyć +=
+
+kosztCalkowity = kosztCalkowity * (1 + (podatek / 100)) → można użyć *=
+
+2. Poprawiony kod z operatorami przypisania
+let kosztBazowy = 50;
+let kosztPorcji = 15;
+let liczbaPorcji = 8;
+let kosztCalkowity = kosztBazowy;
+
+kosztCalkowity += kosztPorcji * liczbaPorcji;
+
+let rabat = 10;
+kosztCalkowity -= kosztCalkowity * (rabat / 100);
+
+let doplataTransport = 25;
+kosztCalkowity += doplataTransport;
+
+let podatek = 23;
+kosztCalkowity *= 1 + (podatek / 100);
+
+console.log("Koszt końcowy:", kosztCalkowity.toFixed(2));
+
+3. Dlaczego nowa wersja jest lepsza
+
+Kod jest krótszy i bardziej czytelny.
+
+Widać od razu, że zmienna kosztCalkowity jest modyfikowana przez dodawanie, odejmowanie i mnożenie.
+
+Mniej powtarzania nazwy zmiennej → mniejsze ryzyko błędów.
+
+Standardowy, przejrzysty zapis stosowany w JavaScript, łatwiej utrzymać i modyfikować w przyszłości.
